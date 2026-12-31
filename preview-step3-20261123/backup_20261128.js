@@ -1,4 +1,4 @@
-/* build:v34lightbackup-20261128 */
+/* build:v35speed-20261231 */
 (function(){
 'use strict';
 const C=PatapuraCore,D=PatapuraDailyCore,KEY='display-library:all217',MAGIC='PATAPURA-FULL-V1\n',FORMAT='patapura-full-backup-v1',MAX_HEADER=32*1024*1024;

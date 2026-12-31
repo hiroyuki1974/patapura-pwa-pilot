@@ -1,4 +1,4 @@
-/* build:v34lightbackup-20261128 */
+/* build:v35speed-20261231 */
 /* パタプラ v0.7 今日の3レッスン／3教材プログラム */
 (function(){
 'use strict';
