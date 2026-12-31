@@ -1,4 +1,4 @@
-/* build:v35speed-20261231 */
+/* build:v36settings-20261231 */
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
