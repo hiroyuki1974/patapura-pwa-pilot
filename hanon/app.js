@@ -87,7 +87,7 @@ $('#file').onchange=async e=>{
  try{let [m,off]=await read(f);main.firstChild.firstChild.textContent='端末に保存しています。画面を閉じないでください。';
  let chunks=[];for(let i=0;i<f.size;i+=8388608)chunks.push(new Blob([await f.slice(i,i+8388608).arrayBuffer()]));let data=new Blob(chunks);
  await tx(data);book=m;base=off;blob=data;loading=false;home();statusMsg('20ユニット・202音声を登録しました。')
- }catch{loading=false;home();statusMsg('登録できませんでした。教材ファイルと空き容量を確認してください。')}finally{e.target.value=''}
+ }catch(err){console.error(String(err),err.stack);loading=false;home();statusMsg('登録できませんでした。教材ファイルと空き容量を確認してください。')}finally{e.target.value=''}
 };
 theme();if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>statusMsg('オフライン準備に失敗しました。'));
 let req=indexedDB.open('hanon-phrase-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('data');

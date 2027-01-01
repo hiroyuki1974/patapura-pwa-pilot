@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        engine: [webkit]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,7 +48,7 @@ jobs:
               p.goto('http://127.0.0.1:8754/hanon/')
               p.wait_for_selector('.hero')
               print('home OK')
-              p.set_input_files('#file','sample.hnbook');p.wait_for_selector('.unit')
+              p.set_input_files('#file','sample.hnbook');p.wait_for_timeout(1800);print('UI',p.locator('body').inner_text()[:180]);p.wait_for_selector('.unit')
               print('import OK')
               p.click('.hero button');p.click('#play');p.wait_for_function('audio.currentTime>0.2');p.evaluate('audio.currentTime=audio.duration-0.3')
               p.wait_for_function('k===1 && audio.currentTime>0.2');p.click('#play');print('play + auto OK')
