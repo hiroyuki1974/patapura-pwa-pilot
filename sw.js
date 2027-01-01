@@ -76,6 +76,8 @@ self.addEventListener('fetch',event=>{
   // Offline-first: use precached app shell without first trying the network.
   // This avoids avoidable connection attempts that may trigger iOS airplane-mode alerts.
   if(event.request.mode==='navigate'){
+    // Only the legacy pilot's own two entry points may use its cached HTML.
+    if(url.pathname!==base && url.pathname!==base+'index.html')return;
     event.respondWith((async()=>{
       const cached=await caches.match('./index.html',{ignoreSearch:true});
       if(cached)return cached;
