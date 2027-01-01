@@ -77,7 +77,7 @@ async function fill(i,gen){
  r.rows.forEach((y,n)=>{
  let btn=document.createElement('button');btn.className='word';btn.setAttribute('aria-label','語注 '+(n+1)+' を拡大');btn.onclick=()=>wordView(i,n);
  let h=(r.rows[n+1]||im.height)-y;
- btn.append(crop(im,0,y,im.width,S.detail===3?h:Math.min(35,h)));box.append(btn)
+ btn.append(crop(im,0,y,im.width,S.detail===3?h:Math.min(56,h)));box.append(btn)
  })
  }
  }catch{if(gen===screen)box.textContent='原紙面を読み込めませんでした。'}

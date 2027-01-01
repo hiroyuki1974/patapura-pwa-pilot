@@ -68,6 +68,8 @@ jobs:
                   for d in [1,2,3,4]:
                       p.click('#detail button:nth-child('+str(d)+')')
                       if d>2:p.wait_for_selector('.here .word canvas')
+                      p.wait_for_timeout(300)
+                      print('LOG width',width,d,p.evaluate('''()=>[innerWidth,document.documentElement.scrollWidth,...[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>[e.nodeName,e.className,e.id,e.getBoundingClientRect().right])]'''))
                       assert p.evaluate('document.documentElement.scrollWidth')<=width
                   print(width,'layout OK')
               p.select_option('#section','0');p.wait_for_selector('#item0.here')
